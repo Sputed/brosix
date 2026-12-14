@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Streams | Stream Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="live-dot"></span>
+        <span class="brand-name">flive</span>
+      </div>
+      <div class="status-pills">
+        <span class="pill" id="active-status">● Live Ready</span>
+        <button class="pill-btn" id="motion-toggle" type="button">Reduced motion off</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Watch Live</h1>
+      <p>Select your preferred streaming provider and enjoy high-quality streams</p>
+    </section>
+
+    <section class="player-section">
+      <div class="player-header">
+        <div class="now-playing">
+          <span class="badge-live">LIVE</span>
+          <h2 id="stream-title">Server 1</h2>
+        </div>
+        <span class="provider-meta" id="provider-subtitle">Primary Feed</span>
+      </div>
+
+      <div class="embed-container">
+        <iframe 
+          id="stream-frame"
+          src="https://ddns.net" 
+          width="100%" 
+          height="100%" 
+          frameborder="0" 
+          scrolling="no" 
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen" 
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <section class="providers-section">
+      <h2 class="section-heading">Choose Your Provider</h2>
+      
+      <div class="provider-grid">
+        <button 
+          type="button"
+          class="provider-card active" 
+          data-url="https://ddns.net" 
+          data-title="Server 1"
+          data-subtitle="Primary Feed">
+          <div class="card-icon">🏎️</div>
+          <div class="card-info">
+            <h3>Server 1</h3>
+            <span class="card-status">Stream Ready</span>
+          </div>
+          <span class="card-arrow">→</span>
+        </button>
+
+        <button 
+          type="button"
+          class="provider-card" 
+          data-url="https://rigiy.st" 
+          data-title="Server 2 — Sky Sports Racing"
+          data-subtitle="Backup / Racing Feed">
+          <div class="card-icon">🏁</div>
+          <div class="card-info">
+            <h3>Server 2</h3>
+            <span class="card-status">Sky Sports Racing</span>
+          </div>
+          <span class="card-arrow">→</span>
+        </button>
+
+        <button 
+          type="button"
+          class="provider-card" 
+          data-url="https://rigiy.st" 
+          data-title="Other Sports"
+          data-subtitle="Additional Channels">
+          <div class="card-icon">📺</div>
+          <div class="card-info">
+            <h3>Other Sports</h3>
+            <span class="card-status">Alternate Stream</span>
+          </div>
+          <span class="card-arrow">→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>This website does not create, host, or share any video content. All video streams are from external websites that are freely available online.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
