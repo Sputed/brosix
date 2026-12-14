@@ -1,5 +1,5 @@
 const CHANNELS = [
-  { name: 'Sky Sports Racing', category: 'motorsport', tag: 'Motorsport', icon: '🐎', url: 'https://rigiy.st' },
+  { name: 'Sky Sports Racing', category: 'motorsport', tag: 'Motorsport', icon: '🐎'https://rigiy.st/event/sky-sports-racing-m' },
   { name: 'Rally TV', category: 'motorsport', tag: 'Motorsport', icon: '🚗', url: 'https://rigiy.st/event/rally-tv-m' },
   { name: 'NBA TV', category: 'us-sports', tag: 'Basketball', icon: '🏀', url: 'https://rigiy.st/event/nba-tv-m' },
   { name: 'NFL Network', category: 'us-sports', tag: 'Football', icon: '🏈', url: 'https://rigiy.st/event/nfl-network-m' },
