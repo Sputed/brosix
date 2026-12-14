@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live Streams | Stream Hub</title>
+  <title>Live Streams | flive</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
         <span class="brand-name">flive</span>
       </div>
       <div class="status-pills">
-        <span class="pill" id="active-status">● Live Ready</span>
+        <span class="pill" id="active-status">● 15 Feeds Ready</span>
         <button class="pill-btn" id="motion-toggle" type="button">Reduced motion off</button>
       </div>
     </div>
@@ -44,7 +44,7 @@
           height="100%" 
           frameborder="0" 
           scrolling="no" 
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen" 
+          allow="autoplay *; fullscreen *; encrypted-media *; picture-in-picture *" 
           allowfullscreen>
         </iframe>
       </div>
@@ -57,13 +57,14 @@
         <button 
           type="button"
           class="provider-card active" 
+          data-provider="server1"
           data-url="https://ddns.net" 
           data-title="Server 1"
           data-subtitle="Primary Feed">
           <div class="card-icon">🏎️</div>
           <div class="card-info">
             <h3>Server 1</h3>
-            <span class="card-status">Stream Ready</span>
+            <span class="card-status">Primary Motorsport Feed</span>
           </div>
           <span class="card-arrow">→</span>
         </button>
@@ -71,9 +72,10 @@
         <button 
           type="button"
           class="provider-card" 
+          data-provider="server2"
           data-url="https://rigiy.st" 
           data-title="Server 2 — Sky Sports Racing"
-          data-subtitle="Backup / Racing Feed">
+          data-subtitle="Secondary Racing Feed">
           <div class="card-icon">🏁</div>
           <div class="card-info">
             <h3>Server 2</h3>
@@ -85,16 +87,35 @@
         <button 
           type="button"
           class="provider-card" 
-          data-url="https://rigiy.st" 
-          data-title="Other Sports"
-          data-subtitle="Additional Channels">
+          data-provider="other"
+          id="other-sports-card">
           <div class="card-icon">📺</div>
           <div class="card-info">
             <h3>Other Sports</h3>
-            <span class="card-status">Alternate Stream</span>
+            <span class="card-status" id="channel-count-label">13 Channels Available</span>
           </div>
-          <span class="card-arrow">→</span>
+          <span class="card-arrow" id="drawer-arrow">↓</span>
         </button>
+      </div>
+
+      <!-- Expandable Other Sports & News Channel Drawer -->
+      <div class="channel-drawer" id="channel-drawer">
+        <div class="drawer-toolbar">
+          <div class="filter-tabs" id="category-tabs">
+            <button type="button" class="filter-tab active" data-filter="all">All (13)</button>
+            <button type="button" class="filter-tab" data-filter="motorsport">Motorsport</button>
+            <button type="button" class="filter-tab" data-filter="us-sports">US Sports</button>
+            <button type="button" class="filter-tab" data-filter="international">Cricket, Rugby & More</button>
+            <button type="button" class="filter-tab" data-filter="news">News</button>
+          </div>
+          <input 
+            type="search" 
+            id="channel-search" 
+            class="search-input" 
+            placeholder="Search channels...">
+        </div>
+
+        <div class="channels-grid" id="channels-grid"></div>
       </div>
     </section>
   </main>
@@ -106,3 +127,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+
