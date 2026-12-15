@@ -1,5 +1,22 @@
-const CHANNELS = [
-  { name: 'Sky Sports Racing', category: 'motorsport', tag: 'Motorsport', icon: '🐎'https://rigiy.st/event/sky-sports-racing-m' },
+const FALLBACK_SERVERS = [
+  {
+      "id": "server-1",
+      "name": "Sky Sports",
+      "subtitle": "Primary Motorsport Feed",
+      "icon": "🏎️",
+      "url": "https://prodigyliquise.ddns.net"
+  },
+  {
+      "id": "server-2",
+      "name": "Tooned 50",
+      "subtitle": "McLaren Tooned 50",
+      "icon": "🏁",
+      "url": "https://youtu.be/cRo5LzgDXZo"
+  }
+];
+
+const FALLBACK_CHANNELS = [
+  { name: 'Sky Sports Racing', category: 'motorsport', tag: 'Motorsport', icon: '🐎', url: 'https://rigiy.st/event/sky-sports-racing-m' },
   { name: 'Rally TV', category: 'motorsport', tag: 'Motorsport', icon: '🚗', url: 'https://rigiy.st/event/rally-tv-m' },
   { name: 'NBA TV', category: 'us-sports', tag: 'Basketball', icon: '🏀', url: 'https://rigiy.st/event/nba-tv-m' },
   { name: 'NFL Network', category: 'us-sports', tag: 'Football', icon: '🏈', url: 'https://rigiy.st/event/nfl-network-m' },
@@ -14,90 +31,156 @@ const CHANNELS = [
   { name: 'Fox News', category: 'news', tag: 'Live News', icon: '📰', url: 'https://rigiy.st/event/fox-news-m' }
 ];
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   const streamFrame = document.getElementById('stream-frame');
   const streamTitle = document.getElementById('stream-title');
   const providerSubtitle = document.getElementById('provider-subtitle');
-  const providerCards = document.querySelectorAll('.provider-card');
-  const otherSportsCard = document.getElementById('other-sports-card');
-  const channelDrawer = document.getElementById('channel-drawer');
-  const drawerArrow = document.getElementById('drawer-arrow');
+  const serversGrid = document.getElementById('servers-grid');
   const channelsGrid = document.getElementById('channels-grid');
+  const feedCounter = document.getElementById('feed-counter');
   const filterTabs = document.querySelectorAll('.filter-tab');
   const channelSearch = document.getElementById('channel-search');
+  const reloadBtn = document.getElementById('reload-stream');
+  const customUrlForm = document.getElementById('custom-url-form');
+  const customUrlInput = document.getElementById('custom-url-input');
+  const theaterToggle = document.getElementById('theater-toggle');
   const motionToggle = document.getElementById('motion-toggle');
+  const mainContainer = document.getElementById('main-container');
 
-  let activeUrl = streamFrame.src;
+  let data = { servers: FALLBACK_SERVERS, channels: FALLBACK_CHANNELS };
+  let activeUrl = localStorage.getItem('brosix_last_url') || '';
+  let favorites = JSON.parse(localStorage.getItem('brosix_favorites') || '[]');
   let currentFilter = 'all';
   let searchQuery = '';
 
   function setStream(url, title, subtitle) {
-    if (streamFrame.src !== url) {
-      streamFrame.src = url;
-    }
+    if (!url) return;
+    streamFrame.src = url;
     activeUrl = url;
     streamTitle.textContent = title;
-    providerSubtitle.textContent = subtitle;
+    providerSubtitle.textContent = subtitle || '';
+    localStorage.setItem('brosix_last_url', url);
+    localStorage.setItem('brosix_last_title', title);
+    localStorage.setItem('brosix_last_subtitle', subtitle || '');
+    renderServers();
+    renderChannels();
+  }
+
+  function toggleFavorite(name, e) {
+    e.stopPropagation();
+    if (favorites.includes(name)) {
+      favorites = favorites.filter((f) => f !== name);
+    } else {
+      favorites.push(name);
+    }
+    localStorage.setItem('brosix_favorites', JSON.stringify(favorites));
+    renderChannels();
+  }
+
+  function renderServers() {
+    serversGrid.innerHTML = '';
+    data.servers.forEach((srv) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'provider-card' + (activeUrl === srv.url ? ' active' : '');
+      card.innerHTML = `
+        <div class="card-icon">${srv.icon || '📡'}</div>
+        <div class="card-info">
+          <h3>${srv.name}</h3>
+          <span class="card-status">${srv.subtitle || ''}</span>
+        </div>
+        <span>→</span>
+      `;
+      card.addEventListener('click', () => setStream(srv.url, srv.name, srv.subtitle));
+      serversGrid.appendChild(card);
+    });
   }
 
   function renderChannels() {
     channelsGrid.innerHTML = '';
-
-    const filtered = CHANNELS.filter((ch) => {
-      const matchesCategory = currentFilter === 'all' || ch.category === currentFilter;
-      const matchesSearch =
+    const filtered = data.channels.filter((ch) => {
+      const isFav = favorites.includes(ch.name);
+      const matchesCat =
+        currentFilter === 'all' ||
+        (currentFilter === 'favorites' && isFav) ||
+        ch.category === currentFilter;
+      const matchesQuery =
         ch.name.toLowerCase().includes(searchQuery) ||
-        ch.tag.toLowerCase().includes(searchQuery);
-      return matchesCategory && matchesSearch;
+        (ch.tag && ch.tag.toLowerCase().includes(searchQuery));
+      return matchesCat && matchesQuery;
     });
 
+    if (filtered.length === 0) {
+      channelsGrid.innerHTML = '<p style="color:#94a3b8;font-size:0.9rem;">No channels match your filter.</p>';
+      return;
+    }
+
     filtered.forEach((ch) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'channel-item' + (activeUrl === ch.url ? ' active' : '');
-      btn.innerHTML = `
-        <div class="ch-icon">${ch.icon}</div>
+      const isFav = favorites.includes(ch.name);
+      const item = document.createElement('div');
+      item.className = 'channel-item' + (activeUrl === ch.url ? ' active' : '');
+      item.innerHTML = `
+        <div class="ch-icon">${ch.icon || '📺'}</div>
         <div class="ch-details">
           <div class="ch-name">${ch.name}</div>
-          <div class="ch-tag">${ch.tag}</div>
+          <div class="ch-tag">${ch.tag || ch.category}</div>
         </div>
+        <button type="button" class="fav-btn ${isFav ? 'is-fav' : ''}" title="Favorite">${isFav ? '★' : '☆'}</button>
       `;
 
-      btn.addEventListener('click', () => {
-        setStream(ch.url, ch.name, `${ch.tag} • Live Feed`);
-        providerCards.forEach((c) => c.classList.remove('active'));
-        otherSportsCard.classList.add('active');
-        renderChannels();
+      item.addEventListener('click', () => {
+        setStream(ch.url, ch.name, `${ch.tag || ch.category} • Live Feed`);
         window.scrollTo({ top: 0, behavior: document.body.classList.contains('reduced-motion') ? 'auto' : 'smooth' });
       });
 
-      channelsGrid.appendChild(btn);
+      item.querySelector('.fav-btn').addEventListener('click', (e) => toggleFavorite(ch.name, e));
+      channelsGrid.appendChild(item);
     });
   }
 
-  // Provider Card Clicks
-  providerCards.forEach((card) => {
-    card.addEventListener('click', () => {
-      const providerType = card.getAttribute('data-provider');
-
-      if (providerType === 'other') {
-        const isOpen = channelDrawer.classList.toggle('open');
-        drawerArrow.textContent = isOpen ? '↑' : '↓';
-        return;
+  // Load channels.json (falls back automatically if opened locally)
+  try {
+    const res = await fetch('./channels.json');
+    if (res.ok) {
+      const json = await res.json();
+      if (json.servers && json.channels) {
+        data = json;
       }
+    }
+  } catch (err) {
+    console.warn('Using embedded fallback channels (channels.json unavailable locally).');
+  }
 
-      const url = card.getAttribute('data-url');
-      const title = card.getAttribute('data-title');
-      const subtitle = card.getAttribute('data-subtitle');
+  const total = data.servers.length + data.channels.length;
+  feedCounter.textContent = `● ${total} Feeds Ready`;
 
-      setStream(url, title, subtitle);
-      providerCards.forEach((c) => c.classList.remove('active'));
-      card.classList.add('active');
-      renderChannels();
-    });
+  const savedTitle = localStorage.getItem('brosix_last_title');
+  const savedSub = localStorage.getItem('brosix_last_subtitle');
+
+  if (activeUrl && savedTitle) {
+    setStream(activeUrl, savedTitle, savedSub);
+  } else if (data.servers.length > 0) {
+    setStream(data.servers[0].url, data.servers[0].name, data.servers[0].subtitle);
+  } else {
+    renderServers();
+    renderChannels();
+  }
+
+  reloadBtn.addEventListener('click', () => {
+    if (activeUrl) {
+      streamFrame.src = activeUrl;
+    }
   });
 
-  // Category Tabs
+  customUrlForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const url = customUrlInput.value.trim();
+    if (url) {
+      setStream(url, 'Custom Stream', url);
+      customUrlInput.value = '';
+    }
+  });
+
   filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       filterTabs.forEach((t) => t.classList.remove('active'));
@@ -107,17 +190,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Search Filter
   channelSearch.addEventListener('input', (e) => {
     searchQuery = e.target.value.trim().toLowerCase();
     renderChannels();
   });
 
-  // Reduced Motion Toggle
+  theaterToggle.addEventListener('click', () => {
+    const isTheater = mainContainer.classList.toggle('theater');
+    theaterToggle.classList.toggle('active', isTheater);
+    theaterToggle.textContent = isTheater ? 'Exit Theater' : 'Theater Mode';
+  });
+
   motionToggle.addEventListener('click', () => {
     const isReduced = document.body.classList.toggle('reduced-motion');
     motionToggle.textContent = isReduced ? 'Reduced motion on' : 'Reduced motion off';
   });
-
-  renderChannels();
 });
+
