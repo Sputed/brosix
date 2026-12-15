@@ -1,0 +1,33 @@
+{
+  "servers": [
+    {
+      "id": "server-1",
+      "name": "Sky Sports",
+      "subtitle": "Primary Motorsport Feed",
+      "icon": "🏎️",
+      "url": "https://prodigyliquise.ddns.net"
+    },
+    {
+      "id": "server-2",
+      "name": "Tooned 50",
+      "subtitle": "McLaren Tooned 50",
+      "icon": "🏁",
+      "url": "https://youtu.be/cRo5LzgDXZo"
+    }
+  ],
+  "channels": [
+    { "name": "Sky Sports Racing", "category": "motorsport", "tag": "Motorsport", "icon": "🐎", "url": "https://rigiy.st" },
+    { "name": "Rally TV", "category": "motorsport", "tag": "Motorsport", "icon": "🚗", "url": "https://rigiy.st/event/rally-tv-m" },
+    { "name": "NBA TV", "category": "us-sports", "tag": "Basketball", "icon": "🏀", "url": "https://rigiy.st/event/nba-tv-m" },
+    { "name": "NFL Network", "category": "us-sports", "tag": "Football", "icon": "🏈", "url": "https://rigiy.st/event/nfl-network-m" },
+    { "name": "NHL Network", "category": "us-sports", "tag": "Hockey", "icon": "🏒", "url": "https://rigiy.st/event/nhl-network-m" },
+    { "name": "Tennis Channel", "category": "international", "tag": "Tennis", "icon": "🎾", "url": "https://rigiy.st/event/tennis-channel-m" },
+    { "name": "Sky Sports Golf", "category": "international", "tag": "Golf", "icon": "⛳", "url": "https://rigiy.st/event/sky-sports-golf-m" },
+    { "name": "Fox Footy", "category": "international", "tag": "AFL", "icon": "🏉", "url": "https://rigiy.st/event/fox-footy-m" },
+    { "name": "Fox League", "category": "international", "tag": "Rugby League", "icon": "🏉", "url": "https://rigiy.st/event/fox-league-m" },
+    { "name": "Fox Cricket", "category": "international", "tag": "Cricket", "icon": "🏏", "url": "https://rigiy.st/event/fox-cricket-m" },
+    { "name": "Willow", "category": "international", "tag": "Cricket", "icon": "🏏", "url": "https://rigiy.st/event/willow-m" },
+    { "name": "CNN", "category": "news", "tag": "Live News", "icon": "🌐", "url": "https://rigiy.st/event/cnn-m" },
+    { "name": "Fox News", "category": "news", "tag": "Live News", "icon": "📰", "url": "https://rigiy.st/event/fox-news-m" }
+  ]
+}
