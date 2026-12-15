@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live Streams | Brosix</title>
+  <title>brosix — Watch Anything</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,19 +12,21 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="live-dot"></span>
-        <span class="brand-name">Brosix</span>
+        <span class="brand-name">brosix</span>
+        <span class="brand-tagline">Watch Anything</span>
       </div>
       <div class="status-pills">
-        <span class="pill" id="active-status">● 15 Feeds Ready</span>
+        <span class="pill" id="feed-counter">● 15 Feeds Ready</span>
+        <button class="pill-btn" id="theater-toggle" type="button">Theater Mode</button>
         <button class="pill-btn" id="motion-toggle" type="button">Reduced motion off</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="main-container">
     <section class="hero">
       <h1>Watch Live</h1>
-      <p>Select your preferred streaming provider and enjoy high-quality streams</p>
+      <p>Select a server, browse channels, or load any custom embed link</p>
     </section>
 
     <section class="player-section">
@@ -32,8 +34,11 @@
         <div class="now-playing">
           <span class="badge-live">LIVE</span>
           <h2 id="stream-title">Server 1</h2>
+          <span class="provider-meta" id="provider-subtitle">Primary Motorsport Feed</span>
         </div>
-        <span class="provider-meta" id="provider-subtitle">Primary Feed</span>
+        <div class="player-actions">
+          <button type="button" class="action-btn" id="reload-stream" title="Reload stream">↻ Reload</button>
+        </div>
       </div>
 
       <div class="embed-container">
@@ -48,83 +53,47 @@
           allowfullscreen>
         </iframe>
       </div>
+
+      <form class="custom-url-bar" id="custom-url-form">
+        <input 
+          type="url" 
+          id="custom-url-input" 
+          placeholder="Paste a custom stream or subdomain URL (https://...)" 
+          required>
+        <button type="submit">Load Stream</button>
+      </form>
     </section>
 
     <section class="providers-section">
-      <h2 class="section-heading">Choose Your Provider</h2>
-      
-      <div class="provider-grid">
-        <button 
-          type="button"
-          class="provider-card active" 
-          data-provider="server1"
-          data-url="https://ddns.net" 
-          data-title="Server 1"
-          data-subtitle="Primary Feed">
-          <div class="card-icon">🏎️</div>
-          <div class="card-info">
-            <h3>Server 1</h3>
-            <span class="card-status">Primary Motorsport Feed</span>
-          </div>
-          <span class="card-arrow">→</span>
-        </button>
+      <h2 class="section-heading">Featured Servers</h2>
+      <div class="provider-grid" id="servers-grid"></div>
+    </section>
 
-        <button 
-          type="button"
-          class="provider-card" 
-          data-provider="server2"
-          data-url="https://rigiy.st" 
-          data-title="Server 2 — Sky Sports Racing"
-          data-subtitle="Secondary Racing Feed">
-          <div class="card-icon">🏁</div>
-          <div class="card-info">
-            <h3>Server 2</h3>
-            <span class="card-status">Sky Sports Racing</span>
-          </div>
-          <span class="card-arrow">→</span>
-        </button>
-
-        <button 
-          type="button"
-          class="provider-card" 
-          data-provider="other"
-          id="other-sports-card">
-          <div class="card-icon">📺</div>
-          <div class="card-info">
-            <h3>Other Sports</h3>
-            <span class="card-status" id="channel-count-label">13 Channels Available</span>
-          </div>
-          <span class="card-arrow" id="drawer-arrow">↓</span>
-        </button>
-      </div>
-
-      <!-- Expandable Other Sports & News Channel Drawer -->
-      <div class="channel-drawer" id="channel-drawer">
-        <div class="drawer-toolbar">
-          <div class="filter-tabs" id="category-tabs">
-            <button type="button" class="filter-tab active" data-filter="all">All (13)</button>
-            <button type="button" class="filter-tab" data-filter="motorsport">Motorsport</button>
-            <button type="button" class="filter-tab" data-filter="us-sports">US Sports</button>
-            <button type="button" class="filter-tab" data-filter="international">Cricket, Rugby & More</button>
-            <button type="button" class="filter-tab" data-filter="news">News</button>
-          </div>
-          <input 
-            type="search" 
-            id="channel-search" 
-            class="search-input" 
-            placeholder="Search channels...">
+    <section class="channels-section">
+      <div class="drawer-toolbar">
+        <div class="filter-tabs" id="category-tabs">
+          <button type="button" class="filter-tab active" data-filter="all">All (13)</button>
+          <button type="button" class="filter-tab" data-filter="favorites">★ Favorites</button>
+          <button type="button" class="filter-tab" data-filter="motorsport">Motorsport</button>
+          <button type="button" class="filter-tab" data-filter="us-sports">US Sports</button>
+          <button type="button" class="filter-tab" data-filter="international">International</button>
+          <button type="button" class="filter-tab" data-filter="news">News</button>
         </div>
-
-        <div class="channels-grid" id="channels-grid"></div>
+        <input 
+          type="search" 
+          id="channel-search" 
+          class="search-input" 
+          placeholder="Search channels...">
       </div>
+
+      <div class="channels-grid" id="channels-grid"></div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>This website does not create, host, or share any video content. All video streams are from external websites that are freely available online.</p>
+    <p>brosix does not create, host, or share any video content. All streams are embedded from external sources freely available online.</p>
   </footer>
 
   <script src="script.js"></script>
 </body>
 </html>
-
