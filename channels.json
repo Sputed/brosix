@@ -1,19 +1,18 @@
 {
-  "baseUrl": "https://trendy448.st",
   "servers": [
     {
       "id": "server-1",
-      "name": "Server 1",
-      "subtitle": "trendy448.st • Main Hub",
-      "icon": "🏎️",
-      "url": "https://trendy448.st"
+      "name": "Sky Sports: Darts",
+      "subtitle": "Darts!",
+      "icon": "🎯",
+      "url": "https://prodigyliquise.ddns.net"
     },
     {
       "id": "server-2",
-      "name": "Server 2",
-      "subtitle": "trendy448.st • Sky Sports Racing",
+      "name": "Sky Sports F1",
+      "subtitle": "Sky Sports: F1",
       "icon": "🏁",
-      "url": "https://trendy448.st"
+      "url": "https://shoewiki.click/f596f98r-5153"
     }
   ],
   "channels": [
