@@ -1,2 +1,2 @@
 # brosix
-📺 Watch Anything, Shut Down (Website bugged now...)
+📺 Watch Anything, brosix, is back on track!.😢😢😢
