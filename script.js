@@ -29,6 +29,7 @@ const FALLBACK_CHANNELS = [
   { name: 'Willow', category: 'international', tag: 'Cricket', icon: '🏏', url: 'https://rigiy.st/event/willow-m' },
   { name: 'CNN', category: 'news', tag: 'Live News', icon: '🌐', url: 'https://rigiy.st/event/cnn-m' },
   { name: 'Fox News', category: 'news', tag: 'Live News', icon: '📰', url: 'https://rigiy.st/event/fox-news-m' }
+  { name: 'DAZN F1', category: 'motorsport', tag: 'Motorsport', icon: '🏎', url: 'https://prodigyliquise.ddns.net/5rvazszz-714' }
 ];
 
 document.addEventListener('DOMContentLoaded', async () => {
