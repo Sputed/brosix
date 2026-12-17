@@ -9,9 +9,9 @@ const FALLBACK_SERVERS = [
   {
     id: 'server-2',
     name: 'Server 2',
-    subtitle: 'Sky Sports Racing',
-    icon: '🏁',
-    url: 'https://rigiy.st'
+    subtitle: '24/7 The Simpsons',
+    icon: '🤣',
+    url: 'https://taifood-blog.asia/embed/247-the-simpsons'
   }
 ];
 
