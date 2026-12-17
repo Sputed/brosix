@@ -1,2 +1,2 @@
 # brosix
-📺 Watch Anything, brosix, is back on track!.😢😢😢
+📺 Watch Anything, brosix, is back on track!
