@@ -1,18 +1,19 @@
 {
+  "baseUrl": "https://trendy448.st",
   "servers": [
     {
       "id": "server-1",
-      "name": "Sky Sports",
-      "subtitle": "Primary Motorsport Feed",
+      "name": "Server 1",
+      "subtitle": "trendy448.st • Main Hub",
       "icon": "🏎️",
-      "url": "https://prodigyliquise.ddns.net"
+      "url": "https://trendy448.st"
     },
     {
       "id": "server-2",
-      "name": "Tooned 50",
-      "subtitle": "McLaren Tooned 50",
+      "name": "Server 2",
+      "subtitle": "trendy448.st • Sky Sports Racing",
       "icon": "🏁",
-      "url": "https://youtu.be/cRo5LzgDXZo"
+      "url": "https://trendy448.st"
     }
   ],
   "channels": [
