@@ -3,188 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BROSIX — Live Sports Streams</title>
+  <title>brosix — Watch Anything</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Floating Liquid Glass Pill Navbar -->
-  <header class="pill-nav-wrapper">
-    <nav class="liquid-pill-nav">
-      <div class="nav-left">
-        <a href="#" class="brand-logo" id="nav-home">
-          <span class="logo-white">BROS</span><span class="logo-red">IX</span>
-        </a>
-
-        <div class="nav-links">
-          <button type="button" class="nav-link active" data-action="home">Home</button>
-          <button type="button" class="nav-link" id="multiview-toggle">Multi View</button>
-          <button type="button" class="nav-link" data-action="favorites">Favorites ★</button>
-          <button type="button" class="nav-link" data-modal="api-modal">API</button>
-          <button type="button" class="nav-link" data-modal="feedback-modal">Feedback</button>
-        </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="live-dot"></span>
+        <span class="brand-name">brosix</span>
+        <span class="brand-tagline">Watch Anything</span>
       </div>
-
-      <div class="nav-right">
-        <div class="pill-search">
-          <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="search" id="channel-search" placeholder="Search">
-        </div>
-
-        <button type="button" class="glass-icon-btn" id="theater-toggle" title="Theater Mode">⛶</button>
-        <button type="button" class="signin-pill-btn" data-modal="embed-modal">Embed</button>
+      <div class="status-pills">
+        <span class="pill" id="feed-counter">● 15 Feeds Ready</span>
+        <button class="pill-btn" id="theater-toggle" type="button">Theater Mode</button>
+        <button class="pill-btn" id="motion-toggle" type="button">Reduced motion off</button>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <main class="main-container" id="main-container">
-    <!-- Video Player Section -->
-    <section class="player-glass-panel">
+  <main class="container" id="main-container">
+    <section class="hero">
+      <h1>Watch Live</h1>
+      <p>Select a server, browse channels, or load any custom embed link</p>
+    </section>
+
+    <section class="player-section">
       <div class="player-header">
         <div class="now-playing">
-          <span class="live-badge">● LIVE</span>
-          <h1 id="stream-title">Server 1</h1>
-          <span class="stream-subtitle" id="provider-subtitle">trendy448.st • Live Feed</span>
+          <span class="badge-live">LIVE</span>
+          <h2 id="stream-title">Server 1</h2>
+          <span class="provider-meta" id="provider-subtitle">Primary Motorsport Feed</span>
         </div>
-
-        <div class="player-toolbar">
-          <div class="server-pills" id="top-server-pills"></div>
-          <button type="button" class="glass-btn" data-modal="embed-modal">&lt;/&gt; Embed this stream</button>
-          <button type="button" class="glass-btn" id="reload-stream">↻ Refresh</button>
+        <div class="player-actions">
+          <button type="button" class="action-btn" id="reload-stream" title="Reload stream">↻ Reload</button>
         </div>
       </div>
 
-      <div class="player-grid" id="player-grid">
-        <div class="video-wrapper">
-          <iframe 
-            id="stream-frame"
-            src="https://trendy448.st" 
-            width="100%" 
-            height="100%" 
-            frameborder="0" 
-            scrolling="no" 
-            allow="autoplay *; fullscreen *; encrypted-media *; picture-in-picture *" 
-            allowfullscreen>
-          </iframe>
-        </div>
-
-        <!-- Secondary Multi-View Frame -->
-        <div class="video-wrapper secondary-player" id="secondary-wrapper">
-          <iframe 
-            id="stream-frame-2"
-            src="https://trendy448.st" 
-            width="100%" 
-            height="100%" 
-            frameborder="0" 
-            scrolling="no" 
-            allow="autoplay *; fullscreen *; encrypted-media *; picture-in-picture *" 
-            allowfullscreen>
-          </iframe>
-        </div>
+      <div class="embed-container">
+        <iframe 
+          id="stream-frame"
+          src="https://ddns.net" 
+          width="100%" 
+          height="100%" 
+          frameborder="0" 
+          scrolling="no" 
+          allow="autoplay *; fullscreen *; encrypted-media *; picture-in-picture *" 
+          allowfullscreen>
+        </iframe>
       </div>
 
-      <!-- Custom Stream URL Bar -->
-      <form class="url-loader" id="custom-url-form">
+      <form class="custom-url-bar" id="custom-url-form">
         <input 
           type="url" 
           id="custom-url-input" 
-          placeholder="Paste direct trendy448.st stream or embed URL (https://trendy448.st...)" 
+          placeholder="Paste a custom stream or subdomain URL (https://...)" 
           required>
         <button type="submit">Load Stream</button>
       </form>
     </section>
 
-    <!-- Category Filter Pills & Directory -->
-    <section class="directory-section" id="channels-section">
-      <div class="directory-top">
-        <div class="category-pills" id="category-tabs">
-          <button type="button" class="cat-pill active" data-filter="all">All Channels</button>
-          <button type="button" class="cat-pill" data-filter="favorites">★ Favorites</button>
-          <button type="button" class="cat-pill" data-filter="motorsport">🏎️ Motorsport</button>
-          <button type="button" class="cat-pill" data-filter="us-sports">🏀 US Sports</button>
-          <button type="button" class="cat-pill" data-filter="international">🏏 International</button>
-          <button type="button" class="cat-pill" data-filter="news">📰 Live News</button>
+    <section class="providers-section">
+      <h2 class="section-heading">Featured Servers</h2>
+      <div class="provider-grid" id="servers-grid"></div>
+    </section>
+
+    <section class="channels-section">
+      <div class="drawer-toolbar">
+        <div class="filter-tabs" id="category-tabs">
+          <button type="button" class="filter-tab active" data-filter="all">All (13)</button>
+          <button type="button" class="filter-tab" data-filter="favorites">★ Favorites</button>
+          <button type="button" class="filter-tab" data-filter="motorsport">Motorsport</button>
+          <button type="button" class="filter-tab" data-filter="us-sports">US Sports</button>
+          <button type="button" class="filter-tab" data-filter="international">International</button>
+          <button type="button" class="filter-tab" data-filter="news">News</button>
         </div>
-        <span class="feed-count" id="visible-count">13 channels</span>
+        <input 
+          type="search" 
+          id="channel-search" 
+          class="search-input" 
+          placeholder="Search channels...">
       </div>
 
-      <div class="channel-list" id="channels-grid"></div>
+      <div class="channels-grid" id="channels-grid"></div>
     </section>
   </main>
 
-  <!-- Modal 1: Embed This Stream -->
-  <div class="modal-backdrop" id="embed-modal">
-    <div class="glass-modal">
-      <div class="modal-header">
-        <h2>Embed this stream</h2>
-        <button type="button" class="modal-close" data-close-modal>×</button>
-      </div>
-      <p class="modal-desc">Copy the responsive iframe snippet below to embed the active stream on your site.</p>
-      <textarea id="embed-code-box" class="modal-textarea code-font" rows="4" readonly></textarea>
-      <div class="modal-footer">
-        <button type="button" class="glass-btn" data-close-modal>Close</button>
-        <button type="button" class="signin-pill-btn" id="copy-embed-btn">Copy Embed Code</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 2: Contact / Feedback (0/2000 counter) -->
-  <div class="modal-backdrop" id="feedback-modal">
-    <div class="glass-modal">
-      <div class="modal-header">
-        <h2>Contact us</h2>
-        <button type="button" class="modal-close" data-close-modal>×</button>
-      </div>
-      <p class="modal-desc">Using our API, found a bug, or want to request a channel? Drop us a message below.</p>
-      <form id="feedback-form">
-        <textarea 
-          id="feedback-text" 
-          class="modal-textarea" 
-          rows="5" 
-          maxlength="2000" 
-          placeholder="Write your message..." 
-          required></textarea>
-        <div class="modal-footer space-between">
-          <span class="char-counter" id="feedback-counter">0/2000</span>
-          <div class="modal-actions">
-            <button type="button" class="glass-btn" data-close-modal>Cancel</button>
-            <button type="submit" class="signin-pill-btn" id="feedback-submit">Send</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal 3: API Info -->
-  <div class="modal-backdrop" id="api-modal">
-    <div class="glass-modal">
-      <div class="modal-header">
-        <h2>Channel Feed API</h2>
-        <button type="button" class="modal-close" data-close-modal>×</button>
-      </div>
-      <p class="modal-desc">Fetch live channel definitions directly from <code>channels.json</code> in this repository:</p>
-      <pre class="api-preview">GET ./channels.json
-
-{
-  "baseUrl": "https://trendy448.st",
-  "channels": [
-    { "name": "Sky Sports Racing", "slug": "sky-sports-racing-m" }
-  ]
-}</pre>
-      <div class="modal-footer">
-        <button type="button" class="signin-pill-btn" data-close-modal>Done</button>
-      </div>
-    </div>
-  </div>
-
-  <footer class="site-footer">
-    <p>BROSIX does not host or broadcast any video content. All streams are embedded from third-party sources freely available online.</p>
+  <footer class="footer">
+    <p>brosix does not create, host, or share any video content. All streams are embedded from external sources freely available online.</p>
   </footer>
 
   <script src="script.js"></script>
 </body>
 </html>
-
