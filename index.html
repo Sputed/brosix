@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>brosix — Watch Anything</title>
+  <link rel="icon" type="image/jpeg" href="assets/brosix-logo.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,13 +12,14 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="live-dot"></span>
+        <img class="brand-logo" src="assets/brosix-logo.jpg" alt="brosix logo">
         <span class="brand-name">brosix</span>
         <span class="brand-tagline">Watch Anything</span>
       </div>
       <div class="status-pills">
         <span class="pill" id="feed-counter">● 15 Feeds Ready</span>
         <button class="pill-btn" id="theater-toggle" type="button">Theater Mode</button>
+        <button class="pill-btn" id="tv-toggle" type="button" aria-pressed="false">TV Mode</button>
         <button class="pill-btn" id="motion-toggle" type="button">Reduced motion off</button>
       </div>
     </div>
@@ -37,6 +39,7 @@
           <span class="provider-meta" id="provider-subtitle">Primary Motorsport Feed</span>
         </div>
         <div class="player-actions">
+          <button type="button" class="action-btn" id="fullscreen-toggle" title="Toggle fullscreen">⛶ Fullscreen</button>
           <button type="button" class="action-btn" id="reload-stream" title="Reload stream">↻ Reload</button>
         </div>
       </div>
@@ -49,8 +52,7 @@
           height="100%" 
           frameborder="0" 
           scrolling="no" 
-          allow="autoplay *; fullscreen *; encrypted-media *; picture-in-picture *" 
-          allowfullscreen>
+          allow="autoplay *; fullscreen *; encrypted-media *; picture-in-picture *">
         </iframe>
       </div>
 
@@ -95,6 +97,7 @@
     <p>brosix does not create, host, or share any video content. All streams are embedded from external sources freely available online.</p>
   </footer>
 
+  <div class="cursor-glow" aria-hidden="true"></div>
   <script src="script.js"></script>
 </body>
 </html>
