@@ -28,7 +28,7 @@ const FALLBACK_CHANNELS = [
   { name: 'Fox Cricket', category: 'international', tag: 'Cricket', icon: '🏏', url: 'https://rigiy.st/event/fox-cricket-m' },
   { name: 'Willow', category: 'international', tag: 'Cricket', icon: '🏏', url: 'https://rigiy.st/event/willow-m' },
   { name: 'CNN', category: 'news', tag: 'Live News', icon: '🌐', url: 'https://rigiy.st/event/cnn-m' },
-  { name: 'Fox News', category: 'news', tag: 'Live News', icon: '📰', url: 'https://rigiy.st/event/fox-news-m' }
+  { name: 'Fox News', category: 'news', tag: 'Live News', icon: '📰', url: 'https://rigiy.st/event/fox-news-m' },
   { name: 'DAZN F1', category: 'motorsport', tag: 'Motorsport', icon: '🏎', url: 'https://prodigyliquise.ddns.net/5rvazszz-714' }
 ];
 
@@ -39,6 +39,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const serversGrid = document.getElementById('servers-grid');
   const channelsGrid = document.getElementById('channels-grid');
   const feedCounter = document.getElementById('feed-counter');
+  const allChannelsTab = document.getElementById('all-channels-tab');
   const filterTabs = document.querySelectorAll('.filter-tab');
   const channelSearch = document.getElementById('channel-search');
   const reloadBtn = document.getElementById('reload-stream');
@@ -154,6 +155,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const total = data.servers.length + data.channels.length;
   feedCounter.textContent = `● ${total} Feeds Ready`;
+  allChannelsTab.textContent = `All (${data.channels.length})`;
 
   const savedTitle = localStorage.getItem('brosix_last_title');
   const savedSub = localStorage.getItem('brosix_last_subtitle');
