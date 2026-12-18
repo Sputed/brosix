@@ -13,8 +13,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function setOpen(isOpen) {
     panel.hidden = !isOpen;
     toggle.setAttribute('aria-expanded', String(isOpen));
+    document.body.classList.toggle('chat-open', isOpen);
     if (isOpen) {
       messageInput.focus();
+      if (window.matchMedia('(max-width: 899px)').matches) {
+        panel.scrollIntoView({ block: 'end', behavior: 'smooth' });
+      }
     } else {
       toggle.focus();
     }
