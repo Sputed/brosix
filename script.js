@@ -48,8 +48,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   const customUrlForm = document.getElementById('custom-url-form');
   const customUrlInput = document.getElementById('custom-url-input');
   const theaterToggle = document.getElementById('theater-toggle');
+  const tvToggle = document.getElementById('tv-toggle');
+  const fullscreenToggle = document.getElementById('fullscreen-toggle');
   const motionToggle = document.getElementById('motion-toggle');
   const mainContainer = document.getElementById('main-container');
+  const playerSection = document.querySelector('.player-section');
+  const cursorGlow = document.querySelector('.cursor-glow');
 
   let data = { servers: FALLBACK_SERVERS, channels: FALLBACK_CHANNELS };
   let activeUrl = localStorage.getItem('brosix_last_url') || '';
@@ -123,6 +127,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       const isFav = favorites.includes(ch.name);
       const item = document.createElement('div');
       item.className = 'channel-item' + (activeUrl === ch.url ? ' active' : '');
+      item.setAttribute('role', 'button');
+      item.tabIndex = 0;
+      item.setAttribute('aria-label', `Watch ${ch.name}`);
       item.innerHTML = `
         <div class="ch-icon">${ch.icon || '📺'}</div>
         <div class="ch-details">
@@ -135,6 +142,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       item.addEventListener('click', () => {
         setStream(ch.url, ch.name, `${ch.tag || ch.category} • Live Feed`);
         window.scrollTo({ top: 0, behavior: document.body.classList.contains('reduced-motion') ? 'auto' : 'smooth' });
+      });
+
+      item.addEventListener('keydown', (event) => {
+        if (event.target !== item || (event.key !== 'Enter' && event.key !== ' ')) return;
+        event.preventDefault();
+        item.click();
       });
 
       item.querySelector('.fav-btn').addEventListener('click', (e) => toggleFavorite(ch.name, e));
@@ -180,11 +193,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   customUrlForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const url = customUrlInput.value.trim();
-    if (url) {
-      setStream(url, 'Custom Stream', url);
-      customUrlInput.value = '';
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(url);
+    } catch {
+      customUrlInput.setCustomValidity('Enter a valid http or https URL.');
+      customUrlInput.reportValidity();
+      return;
     }
+    if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+      customUrlInput.setCustomValidity('Only http and https stream URLs are supported.');
+      customUrlInput.reportValidity();
+      return;
+    }
+
+    customUrlInput.setCustomValidity('');
+    setStream(parsedUrl.href, 'Custom Stream', parsedUrl.hostname);
+    customUrlInput.value = '';
   });
+  customUrlInput.addEventListener('input', () => customUrlInput.setCustomValidity(''));
 
   filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -206,8 +233,88 @@ document.addEventListener('DOMContentLoaded', async () => {
     theaterToggle.textContent = isTheater ? 'Exit Theater' : 'Theater Mode';
   });
 
+  tvToggle.addEventListener('click', () => {
+    const isTvMode = document.body.classList.toggle('tv-mode');
+    tvToggle.classList.toggle('active', isTvMode);
+    tvToggle.setAttribute('aria-pressed', String(isTvMode));
+    if (isTvMode) {
+      document.querySelector('.provider-card, .channel-item, .filter-tab, #channel-search')?.focus();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!document.body.classList.contains('tv-mode') || !event.key.startsWith('Arrow')) return;
+    if (event.target instanceof HTMLInputElement && event.target.type !== 'button') return;
+
+    const focusable = [...document.querySelectorAll(
+      '.provider-card, .channel-item, .filter-tab, .pill-btn, .action-btn, .custom-url-bar button, .fav-btn, .search-input'
+    )].filter((element) => element.getClientRects().length > 0 && !element.disabled);
+    const currentIndex = focusable.indexOf(document.activeElement);
+    if (currentIndex === -1) {
+      focusable[0]?.focus();
+      return;
+    }
+
+    const current = focusable[currentIndex].getBoundingClientRect();
+    const direction = {
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1]
+    }[event.key];
+    const [dx, dy] = direction;
+    const candidates = focusable
+      .filter((element) => element !== document.activeElement)
+      .map((element) => {
+        const rect = element.getBoundingClientRect();
+        const x = rect.left + rect.width / 2 - (current.left + current.width / 2);
+        const y = rect.top + rect.height / 2 - (current.top + current.height / 2);
+        const forward = x * dx + y * dy;
+        return { element, forward, distance: Math.hypot(x, y), cross: Math.abs(x * dy - y * dx) };
+      })
+      .filter((candidate) => candidate.forward > 0)
+      .sort((a, b) => (a.cross * 2 + a.distance) - (b.cross * 2 + b.distance));
+
+    if (candidates[0]) {
+      event.preventDefault();
+      candidates[0].element.focus();
+    }
+  });
+
+  fullscreenToggle.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else if (playerSection.requestFullscreen) {
+        await playerSection.requestFullscreen();
+      }
+    } catch (error) {
+      console.error('Unable to toggle fullscreen mode:', error);
+    }
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    const isFullscreen = document.fullscreenElement === playerSection;
+    fullscreenToggle.textContent = isFullscreen ? '⛶ Exit fullscreen' : '⛶ Fullscreen';
+    fullscreenToggle.setAttribute('aria-pressed', String(isFullscreen));
+  });
+
   motionToggle.addEventListener('click', () => {
     const isReduced = document.body.classList.toggle('reduced-motion');
     motionToggle.textContent = isReduced ? 'Reduced motion on' : 'Reduced motion off';
   });
+
+  if (window.matchMedia('(pointer: fine)').matches) {
+    let pendingFrame = 0;
+    window.addEventListener('pointermove', (event) => {
+      if (pendingFrame) cancelAnimationFrame(pendingFrame);
+      pendingFrame = requestAnimationFrame(() => {
+        cursorGlow.style.setProperty('--cursor-x', `${event.clientX}px`);
+        cursorGlow.style.setProperty('--cursor-y', `${event.clientY}px`);
+        cursorGlow.classList.add('visible');
+        pendingFrame = 0;
+      });
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => cursorGlow.classList.remove('visible'));
+  }
 });
