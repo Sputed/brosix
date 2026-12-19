@@ -37,7 +37,9 @@ const FALLBACK_CHANNELS = [
   { name: 'Fox News', category: 'news', tag: 'Live News', icon: '📰', url: 'https://rigiy.st/event/fox-news-m' },
   { name: 'DAZN F1', category: 'motorsport', tag: 'Motorsport', icon: '🏎', url: 'https://prodigyliquise.ddns.net/5rvazszz-714' },
   { name: 'Disney XD', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/6czz80kp-3897' },
-  { name: 'Cartoon Network', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/b3sfc94n-8047' }
+  { name: 'Cartoon Network', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/b3sfc94n-8047' },
+  { name: 'Nicktoons', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/u2aujyxv-2480' },
+  { name: 'HBO', category: 'movie-show', tag: 'Movie/Show', icon: '🎥', url: 'https://prodigyliquise.ddns.net/ot03jqpb-3163' }
 ];
 
 document.addEventListener('DOMContentLoaded', async () => {
