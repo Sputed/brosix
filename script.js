@@ -2,14 +2,14 @@ const FALLBACK_SERVERS = [
   {
     id: 'server-1',
     name: 'Sky Sports F1 (Darts In December)',
-    subtitle: 'Primary Motorsport Feed',
+    subtitle: 'F1 First, Darts Second!',
     icon: '🏎️',
     url: 'https://prodigyliquise.ddns.net/f596f98r-5535'
   },
   {
     id: 'server-2',
-    name: 'Server 2',
-    subtitle: '24/7 The Simpsons',
+    name: '24/7 The Simpsons',
+    subtitle: 'The Simpsons',
     icon: '🤣',
     url: 'https://taifood-blog.asia/embed/247-the-simpsons'
   }
