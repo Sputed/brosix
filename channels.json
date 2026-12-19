@@ -2,10 +2,10 @@
   "servers": [
     {
       "id": "server-1",
-      "name": "Sky Sports: Darts",
-      "subtitle": "Darts!",
-      "icon": "🎯",
-      "url": "https://prodigyliquise.ddns.net"
+      "name": "Sky Sports F1 (Darts In December)",
+      "subtitle": "F1 First, Darts Second!",
+      "icon": "🏎",
+      "url": "https://prodigyliquise.ddns.net/f596f98r-5535"
     },
     {
       "id": "server-2",
