@@ -1,10 +1,10 @@
 const FALLBACK_SERVERS = [
   {
     id: 'server-1',
-    name: 'Server 1',
+    name: 'Sky Sports F1 (Darts In December)',
     subtitle: 'Primary Motorsport Feed',
     icon: '🏎️',
-    url: 'https://ddns.net'
+    url: 'https://prodigyliquise.ddns.net/f596f98r-5535'
   },
   {
     id: 'server-2',
