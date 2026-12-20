@@ -18,6 +18,8 @@
   "channels": [
     { "name": "Sky Sports Racing", "category": "motorsport", "tag": "Motorsport", "icon": "🐎", "url": "https://rigiy.st/event/sky-sports-racing-m" },
     { "name": "Rally TV", "category": "motorsport", "tag": "Motorsport", "icon": "🚗", "url": "https://rigiy.st/event/rally-tv-m" },
+    { "name": "F1 TV Archive 24/7", "category": "motorsport", "tag": "Motorsport", "icon": "🏎", "url": "https://weellz.live/beta?stream=gebdacefgfaccdedpchdacieee" },
+    { "name": "Fox Sport Racing", "category": "motorsport", "tag": "Motorsport", "icon": "🏁", "url": "https://matchora.st/embed/channel/2164996" },
     { "name": "NBA TV", "category": "us-sports", "tag": "Basketball", "icon": "🏀", "url": "https://rigiy.st/event/nba-tv-m" },
     { "name": "NFL Network", "category": "us-sports", "tag": "Football", "icon": "🏈", "url": "https://rigiy.st/event/nfl-network-m" },
     { "name": "NHL Network", "category": "us-sports", "tag": "Hockey", "icon": "🏒", "url": "https://rigiy.st/event/nhl-network-m" },
