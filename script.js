@@ -33,6 +33,15 @@ const FALLBACK_CHANNELS = [
   { name: 'beIN Sports', category: 'sports', tag: 'Sports', icon: '⚽', url: 'https://prodigyliquise.ddns.net/9shjacii-5795' },
   { name: 'MotoGP Channel', category: 'motorsport', tag: 'Motorsport', icon: '🏍️', url: 'https://prodigyliquise.ddns.net/sv7a4sfc-732' },
   { name: 'Nickelodeon', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/81giyo7o-184' },
+  { name: 'Disney Channel', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/epuze5e9-3646' },
+  { name: 'CBeebies', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/t38chq57-1979' },
+  { name: 'Boomerang', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/riwrf6tw-937' },
+  { name: 'Discovery Family', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/mcop8cbp-9073' },
+  { name: 'Disney Junior', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/mxh9xhyk-1272' },
+  { name: 'Nick Jr.', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/mkq4q2a4-3681' },
+  { name: 'Sky Kids', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/8duxc8wz-2444' },
+  { name: 'STARZ Kids and Family', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/k4cl3go0-5921' },
+  { name: 'TeenNick', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/3hgqbesu-6292' },
   { name: 'MLB Network', category: 'sports', tag: 'Sports', icon: '⚾', url: 'https://prodigyliquise.ddns.net/kbrqp0d5-1680' },
   { name: 'RACER Network', category: 'sports', tag: 'Sports', icon: '🏁', url: 'https://prodigyliquise.ddns.net/c08i94j7-4842' },
   { name: 'CNN', category: 'news', tag: 'Live News', icon: '🌐', url: 'https://rigiy.st/event/cnn-m' },
@@ -44,6 +53,11 @@ const FALLBACK_CHANNELS = [
   { name: 'Cartoon Network Source 3', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://dlstreams.pk/cast/stream-339.php' },
   { name: 'Nicktoons', category: 'cartoons', tag: 'Cartoons', icon: '🎬', url: 'https://prodigyliquise.ddns.net/u2aujyxv-2480' },
   { name: 'HBO', category: 'movie-show', tag: 'Movie/Show', icon: '🎥', url: 'https://prodigyliquise.ddns.net/ot03jqpb-3163' },
+  { name: 'HBO Comedy', category: 'movie-show', tag: 'Movie/Show', icon: '🎥', url: 'https://prodigyliquise.ddns.net/g8rltva2-1499' },
+  { name: 'HBO Drama', category: 'movie-show', tag: 'Movie/Show', icon: '🎥', url: 'https://prodigyliquise.ddns.net/30owqrck-6196' },
+  { name: 'STARZ Cinema', category: 'movie-show', tag: 'Movie/Show', icon: '🎥', url: 'https://prodigyliquise.ddns.net/mmuqk3b6-7068' },
+  { name: 'STARZ Comedy', category: 'movie-show', tag: 'Movie/Show', icon: '🎥', url: 'https://prodigyliquise.ddns.net/ps7hzjaz-1993' },
+  { name: 'HBO Malaysia', category: 'movie-show', tag: 'Movie/Show', icon: '🎥', url: 'https://prodigyliquise.ddns.net/pr9jkugr-6541' },
   { name: 'AMC', category: 'movie-show', tag: 'Movie/Show', icon: '🎬', url: 'https://prodigyliquise.ddns.net/q4o68v8x-1950' }
 ];
 
@@ -64,7 +78,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   const tvToggle = document.getElementById('tv-toggle');
   const fullscreenToggle = document.getElementById('fullscreen-toggle');
   const motionToggle = document.getElementById('motion-toggle');
+  const chatToggle = document.getElementById('chat-toggle');
+  const chatFrame = document.getElementById('chat-frame');
+  const timView = document.getElementById('tim-view');
+  const timFrame = document.getElementById('tim-frame');
+  const exitTimView = document.getElementById('exit-tim-view');
   const mainContainer = document.getElementById('main-container');
+  const topbar = document.querySelector('.topbar');
+  const footer = document.querySelector('.footer');
   const playerSection = document.querySelector('.player-section');
   const cursorGlow = document.querySelector('.cursor-glow');
 
@@ -238,6 +259,33 @@ document.addEventListener('DOMContentLoaded', async () => {
   channelSearch.addEventListener('input', (e) => {
     searchQuery = e.target.value.trim().toLowerCase();
     renderChannels();
+  });
+
+  function updateTimView() {
+    const showTimView = window.location.hash.toLowerCase() === '#tim';
+    timView.hidden = !showTimView;
+    topbar.hidden = showTimView;
+    mainContainer.hidden = showTimView;
+    footer.hidden = showTimView;
+    cursorGlow.hidden = showTimView;
+
+    if (showTimView && timFrame.dataset.loaded !== 'true') {
+      timFrame.src = timFrame.dataset.src;
+      timFrame.dataset.loaded = 'true';
+    }
+  }
+
+  window.addEventListener('hashchange', updateTimView);
+  exitTimView.addEventListener('click', () => {
+    window.location.hash = '';
+  });
+  updateTimView();
+
+  chatToggle.addEventListener('click', () => {
+    const isExpanded = chatToggle.getAttribute('aria-expanded') === 'true';
+    chatFrame.hidden = isExpanded;
+    chatToggle.setAttribute('aria-expanded', String(!isExpanded));
+    chatToggle.textContent = isExpanded ? 'Show Chat' : 'Hide Chat';
   });
 
   theaterToggle.addEventListener('click', () => {
