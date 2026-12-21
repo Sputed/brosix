@@ -36,6 +36,20 @@
     </div>
   </header>
 
+  <section class="tim-view" id="tim-view" aria-label="Tim Streams live TV" hidden>
+    <div class="tim-header">
+      <h1>Tim Streams Live TV</h1>
+      <a href="https://tim-streams.com/live-tv" target="_blank" rel="noopener noreferrer">Open source in new tab</a>
+      <button type="button" class="action-btn" id="exit-tim-view">Return to Brosix</button>
+    </div>
+    <iframe
+      id="tim-frame"
+      title="Tim Streams live TV"
+      data-src="https://tim-streams.com/live-tv"
+      allowfullscreen>
+    </iframe>
+  </section>
+
   <main class="container" id="main-container">
     <section class="hero">
       <h1>Watch Live</h1>
@@ -104,6 +118,22 @@
       </div>
 
       <div class="channels-grid" id="channels-grid"></div>
+    </section>
+
+    <section class="chat-section" aria-labelledby="chat-heading">
+      <div class="chat-header">
+        <h2 class="section-heading" id="chat-heading">Community Chat</h2>
+        <button type="button" class="action-btn" id="chat-toggle" aria-expanded="false" aria-controls="chat-frame">
+          Show Chat
+        </button>
+      </div>
+      <iframe
+        id="chat-frame"
+        src="https://bantertalks.com/c/brosix-chat"
+        title="brosix community chat"
+        allow="clipboard-write; picture-in-picture; fullscreen"
+        hidden>
+      </iframe>
     </section>
   </main>
 
