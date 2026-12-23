@@ -193,9 +193,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  // Load channels.json (falls back automatically if opened locally)
+  // Load channel.json (falls back automatically if opened locally)
   try {
-    const res = await fetch('./channels.json');
+    const res = await fetch('./channel.json');
     if (res.ok) {
       const json = await res.json();
       if (json.servers && json.channels) {
@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
   } catch (err) {
-    console.warn('Using embedded fallback channels (channels.json unavailable locally).');
+    console.warn('Using embedded fallback channels (channel.json unavailable locally).');
   }
 
   const total = data.servers.length + data.channels.length;
