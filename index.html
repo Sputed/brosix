@@ -30,6 +30,7 @@
       <div class="status-pills">
         <span class="pill" id="feed-counter">● 15 Feeds Ready</span>
         <button class="pill-btn" id="theater-toggle" type="button">Theater Mode</button>
+        <button class="pill-btn" id="browser-toggle" type="button">Browser</button>
         <button class="pill-btn" id="tv-toggle" type="button" aria-pressed="false">TV Mode</button>
         <button class="pill-btn" id="motion-toggle" type="button">Reduced motion off</button>
       </div>
@@ -48,6 +49,37 @@
       data-src="https://tim-streams.com/live-tv"
       allowfullscreen>
     </iframe>
+  </section>
+
+  <section class="browser-view" id="browser-view" aria-label="Brosix Browser" hidden>
+    <header class="browser-header">
+      <h1>Brosix Browser</h1>
+      <button type="button" class="action-btn" id="exit-browser-view">Return to Brosix</button>
+    </header>
+    <form class="browser-connection" id="browser-connection-form">
+      <label>
+        Browser service (WebSocket URL)
+        <input type="url" id="browser-endpoint" placeholder="wss://your-browser.example.com/session" required>
+      </label>
+      <label>
+        Access token
+        <input type="password" id="browser-token" autocomplete="off" required>
+      </label>
+      <button type="submit" class="action-btn" id="browser-connect">Connect</button>
+      <span id="browser-status" role="status" aria-live="polite">Browser service not connected</span>
+    </form>
+    <form class="browser-toolbar" id="browser-address-form">
+      <button type="button" class="action-btn" id="browser-back" title="Back" disabled>←</button>
+      <button type="button" class="action-btn" id="browser-forward" title="Forward" disabled>→</button>
+      <button type="button" class="action-btn" id="browser-reload" title="Reload" disabled>↻</button>
+      <input type="text" id="browser-address" aria-label="Address or search" placeholder="Enter a web address or search" disabled>
+      <button type="submit" class="action-btn" id="browser-go" disabled>Go</button>
+      <button type="button" class="action-btn" id="browser-disconnect" disabled>Disconnect</button>
+    </form>
+    <div class="browser-stage">
+      <canvas id="browser-screen" tabindex="0" aria-label="Remote browser screen. Click here to interact with the page."></canvas>
+      <p id="browser-screen-placeholder">Connect to your hosted browser service to start browsing.</p>
+    </div>
   </section>
 
   <main class="container" id="main-container">

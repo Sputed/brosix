@@ -621,6 +621,118 @@ body.reduced-motion .container {
   transform: none;
 }
 
+.browser-view {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--bg-main);
+}
+
+.browser-view[hidden] {
+  display: none;
+}
+
+.browser-header,
+.browser-toolbar,
+.browser-connection {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.browser-header h1 {
+  margin-right: auto;
+  font-size: 1.1rem;
+}
+
+.browser-connection {
+  flex-wrap: wrap;
+  padding: 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+
+.browser-connection label {
+  display: grid;
+  gap: 0.2rem;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+}
+
+.browser-connection input,
+.browser-toolbar input {
+  min-width: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+#browser-endpoint {
+  width: min(42vw, 440px);
+}
+
+#browser-token {
+  width: min(25vw, 240px);
+}
+
+#browser-status {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.browser-toolbar input {
+  flex: 1;
+}
+
+.browser-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: #000;
+}
+
+#browser-screen {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  outline: none;
+}
+
+#browser-screen:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent-red);
+}
+
+#browser-screen-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: var(--text-secondary);
+  text-align: center;
+  pointer-events: none;
+}
+
+#browser-screen:not([data-connected="true"]) {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .topbar {
     top: 0.5rem;
@@ -645,6 +757,37 @@ body.reduced-motion .container {
 
   .tim-header h1 {
     flex-basis: 100%;
+  }
+
+  .browser-view {
+    padding: 0.65rem;
+  }
+
+  .browser-connection {
+    align-items: stretch;
+  }
+
+  .browser-connection label {
+    flex: 1 1 100%;
+  }
+
+  #browser-endpoint,
+  #browser-token {
+    width: 100%;
+    min-height: 40px;
+  }
+
+  #browser-status {
+    flex-basis: 100%;
+  }
+
+  .browser-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .browser-toolbar input {
+    flex-basis: 50%;
+    min-height: 40px;
   }
 
   .status-pills {

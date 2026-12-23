@@ -1,0 +1,17 @@
+{
+  "name": "brosix-browser-service",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "install-browser": "playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "1.66.1",
+    "ws": "8.23.4"
+  }
+}
