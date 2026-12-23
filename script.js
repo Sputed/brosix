@@ -87,23 +87,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const timView = document.getElementById('tim-view');
   const timFrame = document.getElementById('tim-frame');
   const exitTimView = document.getElementById('exit-tim-view');
-  const browserView = document.getElementById('browser-view');
-  const browserToggle = document.getElementById('browser-toggle');
-  const exitBrowserView = document.getElementById('exit-browser-view');
-  const browserConnectionForm = document.getElementById('browser-connection-form');
-  const browserEndpoint = document.getElementById('browser-endpoint');
-  const browserToken = document.getElementById('browser-token');
-  const browserConnect = document.getElementById('browser-connect');
-  const browserStatus = document.getElementById('browser-status');
-  const browserAddressForm = document.getElementById('browser-address-form');
-  const browserAddress = document.getElementById('browser-address');
-  const browserBack = document.getElementById('browser-back');
-  const browserForward = document.getElementById('browser-forward');
-  const browserReload = document.getElementById('browser-reload');
-  const browserGo = document.getElementById('browser-go');
-  const browserDisconnect = document.getElementById('browser-disconnect');
-  const browserScreen = document.getElementById('browser-screen');
-  const browserScreenContext = browserScreen.getContext('2d');
   const mainContainer = document.getElementById('main-container');
   const topbar = document.querySelector('.topbar');
   const footer = document.querySelector('.footer');
@@ -115,9 +98,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   let favorites = JSON.parse(localStorage.getItem('brosix_favorites') || '[]');
   let currentFilter = 'all';
   let searchQuery = '';
-  let browserSocket = null;
-  browserEndpoint.value = sessionStorage.getItem('brosix_browser_endpoint') || '';
-  browserToken.value = sessionStorage.getItem('brosix_browser_token') || '';
 
   function setStream(url, title, subtitle) {
     if (!url) return;
@@ -285,233 +265,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderChannels();
   });
 
-  function setBrowserConnected(isConnected) {
-    browserEndpoint.disabled = isConnected;
-    browserToken.disabled = isConnected;
-    browserConnect.disabled = isConnected;
-    browserAddress.disabled = !isConnected;
-    browserBack.disabled = !isConnected;
-    browserForward.disabled = !isConnected;
-    browserReload.disabled = !isConnected;
-    browserGo.disabled = !isConnected;
-    browserDisconnect.disabled = !isConnected;
-    if (!isConnected) {
-      browserScreen.dataset.connected = 'false';
-      browserScreenContext.clearRect(0, 0, browserScreen.width, browserScreen.height);
-    }
-  }
-
-  function sendBrowserCommand(command) {
-    if (browserSocket?.readyState === WebSocket.OPEN && browserSocket.bufferedAmount < 65536) {
-      browserSocket.send(JSON.stringify(command));
-    }
-  }
-
-  function disconnectBrowser(status = 'Browser service not connected') {
-    if (browserSocket) {
-      browserSocket.onclose = null;
-      browserSocket.close();
-      browserSocket = null;
-    }
-    setBrowserConnected(false);
-    browserStatus.textContent = status;
-  }
-
-  browserConnectionForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    let endpoint;
-    try {
-      endpoint = new URL(browserEndpoint.value.trim());
-    } catch {
-      browserStatus.textContent = 'Enter a valid browser service URL.';
-      return;
-    }
-    if (!['ws:', 'wss:'].includes(endpoint.protocol) || endpoint.username || endpoint.password) {
-      browserStatus.textContent = 'The service URL must use ws:// or wss:// and contain no credentials.';
-      return;
-    }
-    const token = browserToken.value.trim();
-    if (token.length < 32) {
-      browserStatus.textContent = 'The access token must contain at least 32 characters.';
-      return;
-    }
-
-    disconnectBrowser('Connecting to browser service…');
-    sessionStorage.setItem('brosix_browser_endpoint', endpoint.href);
-    sessionStorage.setItem('brosix_browser_token', token);
-    browserStatus.textContent = 'Connecting to browser service…';
-    const socket = new WebSocket(endpoint.href);
-    browserSocket = socket;
-
-    socket.addEventListener('open', () => {
-      socket.send(JSON.stringify({ type: 'auth', token }));
-      browserStatus.textContent = 'Authenticating…';
-    });
-    socket.addEventListener('message', async (event) => {
-      if (event.data instanceof Blob) {
-        try {
-          const frame = await createImageBitmap(event.data);
-          browserScreen.width = frame.width;
-          browserScreen.height = frame.height;
-          browserScreenContext.drawImage(frame, 0, 0);
-          frame.close();
-          browserScreen.dataset.connected = 'true';
-        } catch {
-          browserStatus.textContent = 'Could not display the browser screen.';
-        }
-        return;
-      }
-
-      let message;
-      try {
-        message = JSON.parse(event.data);
-      } catch {
-        browserStatus.textContent = 'Received an invalid response from the browser service.';
-        return;
-      }
-      if (message.type === 'authenticated') {
-        setBrowserConnected(true);
-        browserStatus.textContent = 'Connected. Click the page to interact.';
-        browserAddress.value = message.url || '';
-        browserScreen.focus();
-      } else if (message.type === 'url') {
-        browserAddress.value = message.url || '';
-      } else if (message.type === 'error') {
-        browserStatus.textContent = message.message || 'The browser service reported an error.';
-      }
-    });
-    socket.addEventListener('error', () => {
-      browserStatus.textContent = 'Could not connect. Check the service URL and TLS configuration.';
-    });
-    socket.addEventListener('close', (event) => {
-      if (browserSocket !== socket) return;
-      browserSocket = null;
-      setBrowserConnected(false);
-      if (event.code === 1008) {
-        browserStatus.textContent = 'Connection rejected. Check the token and allowed origin.';
-      } else if (event.code !== 1000) {
-        browserStatus.textContent = 'Browser service connection closed.';
-      } else {
-        browserStatus.textContent = 'Browser service not connected';
-      }
-    });
-  });
-
-  browserAddressForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const input = browserAddress.value.trim();
-    if (!input) return;
-    const hasScheme = /^[a-z][a-z\d+.-]*:\/\//i.test(input);
-    const looksLikeHost = /^(localhost|(?:\d{1,3}\.){3}\d{1,3}|[^/\s]+\.[^/\s]+)(?::\d+)?(?:[/?#]|$)/i.test(input);
-    const isLocalAddress = /^(localhost|(?:\d{1,3}\.){3}\d{1,3})(?::\d+)?(?:[/?#]|$)/i.test(input);
-    let address;
-    if (hasScheme) {
-      address = input;
-    } else if (looksLikeHost) {
-      address = `${isLocalAddress ? 'http' : 'https'}://${input}`;
-    } else {
-      address = `https://duckduckgo.com/?q=${encodeURIComponent(input)}`;
-    }
-    let target;
-    try {
-      target = new URL(address);
-    } catch {
-      browserStatus.textContent = 'Enter a valid web address or search.';
-      return;
-    }
-    if (!['http:', 'https:'].includes(target.protocol)) {
-      browserStatus.textContent = 'Only http and https addresses are supported.';
-      return;
-    }
-    sendBrowserCommand({ type: 'navigate', url: target.href });
-    browserScreen.focus();
-  });
-
-  browserBack.addEventListener('click', () => sendBrowserCommand({ type: 'back' }));
-  browserForward.addEventListener('click', () => sendBrowserCommand({ type: 'forward' }));
-  browserReload.addEventListener('click', () => sendBrowserCommand({ type: 'reload' }));
-  browserDisconnect.addEventListener('click', () => disconnectBrowser());
-
-  browserScreen.addEventListener('pointerdown', (event) => {
-    browserScreen.focus();
-    browserScreen.setPointerCapture(event.pointerId);
-    const rect = browserScreen.getBoundingClientRect();
-    sendBrowserCommand({
-      type: 'pointer',
-      action: 'down',
-      x: (event.clientX - rect.left) * browserScreen.width / rect.width,
-      y: (event.clientY - rect.top) * browserScreen.height / rect.height,
-      button: event.button
-    });
-  });
-  browserScreen.addEventListener('pointerup', (event) => {
-    const rect = browserScreen.getBoundingClientRect();
-    sendBrowserCommand({
-      type: 'pointer',
-      action: 'up',
-      x: (event.clientX - rect.left) * browserScreen.width / rect.width,
-      y: (event.clientY - rect.top) * browserScreen.height / rect.height,
-      button: event.button
-    });
-  });
-  browserScreen.addEventListener('pointermove', (event) => {
-    if (browserSocket?.readyState !== WebSocket.OPEN) return;
-    const rect = browserScreen.getBoundingClientRect();
-    sendBrowserCommand({
-      type: 'pointer',
-      action: 'move',
-      x: (event.clientX - rect.left) * browserScreen.width / rect.width,
-      y: (event.clientY - rect.top) * browserScreen.height / rect.height,
-      button: 0
-    });
-  });
-  browserScreen.addEventListener('wheel', (event) => {
-    event.preventDefault();
-    sendBrowserCommand({ type: 'wheel', deltaX: event.deltaX, deltaY: event.deltaY });
-  }, { passive: false });
-  browserScreen.addEventListener('contextmenu', (event) => event.preventDefault());
-  browserScreen.addEventListener('keydown', (event) => {
-    event.preventDefault();
-    sendBrowserCommand({ type: 'key', action: 'down', key: event.key });
-  });
-  browserScreen.addEventListener('keyup', (event) => {
-    event.preventDefault();
-    sendBrowserCommand({ type: 'key', action: 'up', key: event.key });
-  });
-  browserScreen.addEventListener('paste', (event) => {
-    const text = event.clipboardData?.getData('text');
-    if (text) {
-      event.preventDefault();
-      sendBrowserCommand({ type: 'text', text: text.slice(0, 4096) });
-    }
-  });
-
   function updateTimView() {
-    const hash = window.location.hash.toLowerCase();
-    const showTimView = hash === '#tim';
-    const showBrowserView = hash === '#browser';
+    const showTimView = window.location.hash.toLowerCase() === '#tim';
     timView.hidden = !showTimView;
-    browserView.hidden = !showBrowserView;
-    topbar.hidden = showTimView || showBrowserView;
-    mainContainer.hidden = showTimView || showBrowserView;
-    footer.hidden = showTimView || showBrowserView;
-    cursorGlow.hidden = showTimView || showBrowserView;
+    topbar.hidden = showTimView;
+    mainContainer.hidden = showTimView;
+    footer.hidden = showTimView;
+    cursorGlow.hidden = showTimView;
 
     if (showTimView && timFrame.dataset.loaded !== 'true') {
       timFrame.src = timFrame.dataset.src;
       timFrame.dataset.loaded = 'true';
     }
-    if (!showBrowserView && browserSocket) disconnectBrowser();
   }
 
   window.addEventListener('hashchange', updateTimView);
   exitTimView.addEventListener('click', () => {
-    window.location.hash = '';
-  });
-  browserToggle.addEventListener('click', () => {
-    window.location.hash = 'browser';
-  });
-  exitBrowserView.addEventListener('click', () => {
     window.location.hash = '';
   });
   updateTimView();
