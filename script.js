@@ -82,6 +82,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   const tvToggle = document.getElementById('tv-toggle');
   const fullscreenToggle = document.getElementById('fullscreen-toggle');
   const motionToggle = document.getElementById('motion-toggle');
+  const themeToggle = document.getElementById('theme-toggle');
+  const shareStream = document.getElementById('share-stream');
+  const copyStream = document.getElementById('copy-stream');
+  const channelSort = document.getElementById('channel-sort');
   const chatToggle = document.getElementById('chat-toggle');
   const chatFrame = document.getElementById('chat-frame');
   const timView = document.getElementById('tim-view');
@@ -96,8 +100,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   let data = { servers: FALLBACK_SERVERS, channels: FALLBACK_CHANNELS };
   let activeUrl = localStorage.getItem('brosix_last_url') || '';
   let favorites = JSON.parse(localStorage.getItem('brosix_favorites') || '[]');
+  let recentUrls = JSON.parse(localStorage.getItem('brosix_recent_urls') || '[]');
   let currentFilter = 'all';
   let searchQuery = '';
+  let currentSort = 'default';
+  const initialUrl = new URL(window.location.href);
+  const linkedStream = initialUrl.searchParams.get('stream');
+  const linkedTitle = initialUrl.searchParams.get('title');
 
   function setStream(url, title, subtitle) {
     if (!url) return;
@@ -108,6 +117,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     localStorage.setItem('brosix_last_url', url);
     localStorage.setItem('brosix_last_title', title);
     localStorage.setItem('brosix_last_subtitle', subtitle || '');
+    recentUrls = [url, ...recentUrls.filter((recentUrl) => recentUrl !== url)].slice(0, 12);
+    localStorage.setItem('brosix_recent_urls', JSON.stringify(recentUrls));
+    const shareUrl = new URL(window.location.href);
+    shareUrl.searchParams.set('stream', url);
+    shareUrl.searchParams.set('title', title);
+    window.history.replaceState({}, '', shareUrl);
     renderServers();
     renderChannels();
   }
@@ -144,7 +159,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function renderChannels() {
     channelsGrid.innerHTML = '';
-    const filtered = data.channels.filter((ch) => {
+    let filtered = data.channels.filter((ch) => {
       const isFav = favorites.includes(ch.name);
       const matchesCat =
         currentFilter === 'all' ||
@@ -155,6 +170,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         (ch.tag && ch.tag.toLowerCase().includes(searchQuery));
       return matchesCat && matchesQuery;
     });
+
+    if (currentSort === 'name') {
+      filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    } else if (currentSort === 'recent') {
+      filtered = [...filtered].sort((a, b) => {
+        const aIndex = recentUrls.indexOf(a.url);
+        const bIndex = recentUrls.indexOf(b.url);
+        return (aIndex === -1 ? 999 : aIndex) - (bIndex === -1 ? 999 : bIndex);
+      });
+    } else if (currentSort === 'favorites') {
+      filtered = [...filtered].sort((a, b) => Number(favorites.includes(b.name)) - Number(favorites.includes(a.name)));
+    }
 
     if (filtered.length === 0) {
       channelsGrid.innerHTML = '<p style="color:#94a3b8;font-size:0.9rem;">No channels match your filter.</p>';
@@ -265,6 +292,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderChannels();
   });
 
+  channelSort.addEventListener('change', (e) => {
+    currentSort = e.target.value;
+    renderChannels();
+  });
+
   function updateTimView() {
     const showTimView = window.location.hash.toLowerCase() === '#tim';
     timView.hidden = !showTimView;
@@ -367,7 +399,86 @@ document.addEventListener('DOMContentLoaded', async () => {
   motionToggle.addEventListener('click', () => {
     const isReduced = document.body.classList.toggle('reduced-motion');
     motionToggle.textContent = isReduced ? 'Reduced motion on' : 'Reduced motion off';
+    localStorage.setItem('brosix_reduced_motion', String(isReduced));
   });
+
+  const savedTheme = localStorage.getItem('brosix_theme');
+  if (savedTheme === 'light') {
+    document.body.classList.add('light-theme');
+  }
+  themeToggle.classList.toggle('active', savedTheme === 'light');
+  themeToggle.setAttribute('aria-pressed', String(savedTheme === 'light'));
+  themeToggle.textContent = savedTheme === 'light' ? 'Dark' : 'Light';
+
+  themeToggle.addEventListener('click', () => {
+    const isLight = document.body.classList.toggle('light-theme');
+    themeToggle.classList.toggle('active', isLight);
+    themeToggle.setAttribute('aria-pressed', String(isLight));
+    themeToggle.textContent = isLight ? 'Dark' : 'Light';
+    localStorage.setItem('brosix_theme', isLight ? 'light' : 'dark');
+  });
+
+  if (localStorage.getItem('brosix_reduced_motion') === 'true') {
+    document.body.classList.add('reduced-motion');
+    motionToggle.textContent = 'Reduced motion on';
+  }
+
+  async function copyCurrentStream() {
+    if (!activeUrl) return;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      copyStream.textContent = '✓ Copied';
+      window.setTimeout(() => { copyStream.textContent = '⧉ Copy'; }, 1500);
+    } catch {
+      window.prompt('Copy stream link', window.location.href);
+    }
+  }
+
+  copyStream.addEventListener('click', copyCurrentStream);
+  shareStream.addEventListener('click', async () => {
+    if (!activeUrl) return;
+    const shareData = { title: `${streamTitle.textContent} - brosix`, url: window.location.href };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    await copyCurrentStream();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+    if (event.key === '/') {
+      event.preventDefault();
+      channelSearch.focus();
+    } else if (event.key.toLowerCase() === 'r') {
+      reloadBtn.click();
+    } else if (event.key.toLowerCase() === 'f') {
+      fullscreenToggle.click();
+    } else if (event.key.toLowerCase() === 't') {
+      theaterToggle.click();
+    }
+  });
+
+  if (linkedStream) {
+    try {
+      const parsedLinkedStream = new URL(linkedStream);
+      if (['http:', 'https:'].includes(parsedLinkedStream.protocol)) {
+        setStream(parsedLinkedStream.href, linkedTitle || 'Shared Stream', parsedLinkedStream.hostname);
+      }
+    } catch {
+      console.warn('Ignoring invalid stream link.');
+    }
+  }
+
+  if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch((error) => {
+      console.warn('Service worker registration failed:', error);
+    });
+  }
 
   if (window.matchMedia('(pointer: fine)').matches) {
     let pendingFrame = 0;

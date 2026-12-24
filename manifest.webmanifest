@@ -1,0 +1,16 @@
+{
+  "name": "brosix",
+  "short_name": "brosix",
+  "description": "Browse live sports, motorsport, news, cartoons, movies, and 24/7 channels.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
+  "icons": [
+    {
+      "src": "assets/brosix-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
