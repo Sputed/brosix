@@ -21,10 +21,7 @@
   <meta name="twitter:image" content="https://raw.githubusercontent.com/Sputed/brosix/main/assets/brosix-logo.jpg">
 
   <link rel="icon" type="image/jpeg" href="assets/brosix-logo.jpg">
-  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 
@@ -35,8 +32,6 @@
         <button class="pill-btn" id="theater-toggle" type="button">Theater Mode</button>
         <button class="pill-btn" id="tv-toggle" type="button" aria-pressed="false">TV Mode</button>
         <button class="pill-btn" id="motion-toggle" type="button">Reduced motion off</button>
-        <button class="pill-btn" id="theme-toggle" type="button" aria-pressed="false">Light</button>
-        <button class="pill-btn" id="share-stream" type="button">Share</button>
       </div>
     </div>
   </header>
@@ -49,7 +44,6 @@
     </div>
     <iframe
       id="tim-frame"
-      name="tim-frame"
       title="Tim Streams live TV"
       data-src="https://tim-streams.com/live-tv"
       allowfullscreen>
@@ -72,14 +66,12 @@
         <div class="player-actions">
           <button type="button" class="action-btn" id="fullscreen-toggle" title="Toggle fullscreen">⛶ Fullscreen</button>
           <button type="button" class="action-btn" id="reload-stream" title="Reload stream">↻ Reload</button>
-          <button type="button" class="action-btn" id="copy-stream" title="Copy stream link">⧉ Copy</button>
         </div>
       </div>
 
       <div class="embed-container">
         <iframe 
           id="stream-frame"
-          name="stream-frame"
           src="https://ddns.net" 
           width="100%" 
           height="100%" 
@@ -123,12 +115,6 @@
           id="channel-search" 
           class="search-input" 
           placeholder="Search channels...">
-        <select id="channel-sort" class="search-input sort-select" aria-label="Sort channels">
-          <option value="default">Original order</option>
-          <option value="name">Name A-Z</option>
-          <option value="recent">Recently watched</option>
-          <option value="favorites">Favorites first</option>
-        </select>
       </div>
 
       <div class="channels-grid" id="channels-grid"></div>
@@ -143,7 +129,6 @@
       </div>
       <iframe
         id="chat-frame"
-        name="chat-frame"
         src="https://bantertalks.com/c/brosix-chat"
         title="brosix community chat"
         allow="clipboard-write; picture-in-picture; fullscreen"
