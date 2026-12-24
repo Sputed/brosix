@@ -442,6 +442,36 @@ body {
   border-color: var(--accent-red);
 }
 
+.sort-select {
+  min-width: 150px;
+  cursor: pointer;
+}
+
+body.light-theme {
+  --bg-main: #edf1f7;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #e8edf5;
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --text-primary: #0f172a;
+  --text-secondary: #526176;
+  background-image:
+    radial-gradient(ellipse at 50% -18%, rgba(239, 68, 68, 0.12), transparent 47%);
+}
+
+body.light-theme .topbar-inner,
+body.light-theme .player-section,
+body.light-theme .channels-section,
+body.light-theme .chat-section {
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+body.light-theme .provider-card,
+body.light-theme .channel-item {
+  background: rgba(255, 255, 255, 0.72);
+}
+
 .channels-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));

@@ -1,0 +1,17 @@
+[package]
+name = "brosix"
+version = "0.1.0"
+edition = "2021"
+description = "Restricted Rust desktop browser for brosix"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.18"
+webkit2gtk = "2.0.1"
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+tao = "0.30"
+wry = "0.47"
+
+[[bin]]
+name = "brosix"
+path = "rust/src/main.rs"
