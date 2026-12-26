@@ -87,6 +87,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   const timView = document.getElementById('tim-view');
   const timFrame = document.getElementById('tim-frame');
   const exitTimView = document.getElementById('exit-tim-view');
+  const tim2View = document.getElementById('tim2-view');
+  const tim2Frame = document.getElementById('tim2-frame');
+  const tim2Status = document.getElementById('tim2-status');
+  const tim2StreamList = document.getElementById('tim2-stream-list');
+  const exitTim2View = document.getElementById('exit-tim2-view');
   const mainContainer = document.getElementById('main-container');
   const topbar = document.querySelector('.topbar');
   const footer = document.querySelector('.footer');
@@ -265,22 +270,126 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderChannels();
   });
 
+  let tim2Loaded = false;
+
+  async function loadTim2Streams() {
+    if (tim2Loaded) return;
+    tim2Loaded = true;
+
+    const apiBase = 'https://tim-streams.com/api';
+    tim2StreamList.innerHTML = '';
+    tim2Status.textContent = 'Loading Tim Streams...';
+
+    try {
+      const responses = await Promise.allSettled([
+        fetch(`${apiBase}/live-upcoming`, { headers: { Accept: 'application/json' } }),
+        fetch(`${apiBase}/channels`, { headers: { Accept: 'application/json' } })
+      ]);
+
+      const payloads = await Promise.all(responses.map(async (result) => {
+        if (result.status !== 'fulfilled' || !result.value.ok) return null;
+        try {
+          return await result.value.json();
+        } catch {
+          return null;
+        }
+      }));
+
+      const livePayload = payloads[0] || {};
+      const channelsPayload = payloads[1] || {};
+      const streams = [];
+      const seenUrls = new Set();
+
+      function addStream(url, title, subtitle) {
+        if (!url || typeof url !== 'string' || seenUrls.has(url)) return;
+        seenUrls.add(url);
+        streams.push({ url, title, subtitle });
+      }
+
+      addStream('https://prodigyliquise.ddns.net/e0lyrkhr-3457', 'TNT Sports 1', 'Featured Feed');
+
+      if (Array.isArray(livePayload.events)) {
+        livePayload.events.forEach((event) => {
+          if (!event || !Array.isArray(event.streams)) return;
+          event.streams.forEach((stream) => {
+            if (!stream || stream.vip) return;
+            addStream(
+              stream.url,
+              event.name || 'Live Event',
+              stream.name || 'Live Stream'
+            );
+          });
+        });
+      }
+
+      if (Array.isArray(channelsPayload.channels)) {
+        channelsPayload.channels.forEach((channel) => {
+          if (!channel || channel.vip || !Array.isArray(channel.streams)) return;
+          channel.streams.forEach((stream) => {
+            if (!stream || stream.vip) return;
+            addStream(
+              stream.url,
+              channel.name || 'Tim Stream Channel',
+              stream.name || '24/7 Channel'
+            );
+          });
+        });
+      }
+
+      if (streams.length === 0) {
+        tim2Status.textContent = 'No Tim Streams are available right now.';
+        return;
+      }
+
+      tim2Status.textContent = `${streams.length} Tim Streams ready`;
+      streams.forEach((stream, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'tim2-stream';
+        button.innerHTML = '<strong></strong><span></span>';
+        button.querySelector('strong').textContent = stream.title;
+        button.querySelector('span').textContent = stream.subtitle;
+        button.addEventListener('click', () => {
+          tim2StreamList.querySelectorAll('.tim2-stream').forEach((item) => item.classList.remove('active'));
+          button.classList.add('active');
+          tim2Frame.src = stream.url;
+        });
+        tim2StreamList.appendChild(button);
+        if (index === 0) button.click();
+      });
+    } catch (error) {
+      console.error('Unable to load Tim Streams:', error);
+      tim2Status.textContent = 'Unable to load the Tim Streams catalog.';
+      tim2Loaded = false;
+    }
+  }
+
   function updateTimView() {
-    const showTimView = window.location.hash.toLowerCase() === '#tim';
+    const hash = window.location.hash.toLowerCase();
+    const showTimView = hash === '#tim';
+    const showTim2View = hash === '#tim2';
+    const showAnyTimView = showTimView || showTim2View;
+
     timView.hidden = !showTimView;
-    topbar.hidden = showTimView;
-    mainContainer.hidden = showTimView;
-    footer.hidden = showTimView;
-    cursorGlow.hidden = showTimView;
+    tim2View.hidden = !showTim2View;
+    topbar.hidden = showAnyTimView;
+    mainContainer.hidden = showAnyTimView;
+    footer.hidden = showAnyTimView;
+    cursorGlow.hidden = showAnyTimView;
 
     if (showTimView && timFrame.dataset.loaded !== 'true') {
       timFrame.src = timFrame.dataset.src;
       timFrame.dataset.loaded = 'true';
     }
+
+    if (showTim2View) loadTim2Streams();
   }
 
   window.addEventListener('hashchange', updateTimView);
   exitTimView.addEventListener('click', () => {
+    window.location.hash = '';
+  });
+  exitTim2View.addEventListener('click', () => {
     window.location.hash = '';
   });
   updateTimView();

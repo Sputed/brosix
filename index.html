@@ -50,6 +50,26 @@
     </iframe>
   </section>
 
+  <section class="tim2-view" id="tim2-view" aria-label="All Tim Streams" hidden>
+    <div class="tim-header">
+      <h1>All Tim Streams</h1>
+      <a href="https://tim-streams.com/" target="_blank" rel="noopener noreferrer">Open source in new tab</a>
+      <button type="button" class="action-btn" id="exit-tim2-view">Return to Brosix</button>
+    </div>
+    <div class="tim2-layout">
+      <aside class="tim2-sidebar">
+        <p class="tim2-status" id="tim2-status">Loading Tim Streams...</p>
+        <div class="tim2-stream-list" id="tim2-stream-list"></div>
+      </aside>
+      <iframe
+        id="tim2-frame"
+        title="Tim Streams stream player"
+        allow="autoplay *; fullscreen *; encrypted-media *; picture-in-picture *"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
   <main class="container" id="main-container">
     <section class="hero">
       <h1>Watch Live</h1>
